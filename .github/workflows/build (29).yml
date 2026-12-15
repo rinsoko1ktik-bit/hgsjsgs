@@ -1,0 +1,507 @@
+name: Build zokiiHub
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - name: Source
+        run: |
+          mkdir -p app/app/src/main/java/com/zokiihub app/app/src/main/res/drawable
+          cp icon0.png app/app/src/main/res/drawable/icon.png
+          echo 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 | base64 -d > app/app/z.p12
+          cd app
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          EOF
+          cat > app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.5.2' }
+          android {
+              namespace 'com.zokiihub'
+              signingConfigs { debug { storeFile file('z.p12'); storeType 'pkcs12'; storePassword 'zokiihub'; keyAlias 'z'; keyPassword 'zokiihub' } }
+              compileSdk 34
+              defaultConfig { applicationId 'com.zokiihub'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+          }
+          EOF
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <application android:label="zokiiHub" android:icon="@drawable/icon" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+              <activity android:name=".Main" android:exported="true">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF
+          cat > app/src/main/java/com/zokiihub/Main.java <<'EOF'
+          package com.zokiihub;
+          import android.app.Activity;
+          import android.content.*;
+          import android.database.Cursor;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.provider.OpenableColumns;
+          import android.util.Base64;
+          import android.view.View;
+          import android.widget.*;
+          import java.io.*;
+          import java.net.*;
+          import org.json.JSONObject;
+
+          public class Main extends Activity {
+              LinearLayout box, setup, form;
+              EditText repo, token, name, desc, path, dlc;
+              CheckBox mod;
+              TextView status;
+              Button send;
+              Uri file, image;
+
+              public void onCreate(Bundle b) {
+                  super.onCreate(b);
+                  LinearLayout root = column();
+                  root.setPadding(40, 80, 40, 40);
+                  box = setup = column();
+                  SharedPreferences p = getPreferences(0);
+                  repo = field("المستودع: user/repo");
+                  token = field("GitHub Token");
+                  token.setInputType(129);
+                  repo.setText(p.getString("r", ""));
+                  token.setText(p.getString("t", ""));
+                  button("حفظ", v -> {
+                      if (clean(repo).isEmpty() || clean(token).isEmpty()) { status.setText("اكتب الريبو والتوكن"); return; }
+                      p.edit().putString("r", clean(repo)).putString("t", clean(token)).apply();
+                      status.setText("تم الحفظ ✅");
+                      show();
+                  });
+                  box = form = column();
+                  mod = new CheckBox(this);
+                  mod.setText("هذا مود (بدون علامة = سكريبت)");
+                  box.addView(mod);
+                  name = field("الاسم");
+                  desc = field("الوصف");
+                  path = field("المسار على PS4 (للمود) /data/.../dlc.rpf");
+                  dlc = field("اسم dlcpack (للمود)");
+                  button("اختيار الملف", v -> pick(1, "*/*"));
+                  button("اختيار صورة", v -> pick(2, "image/*"));
+                  send = button("رفع", v -> start());
+                  button("⚙ الإعدادات", v -> new android.app.AlertDialog.Builder(this)
+                      .setTitle("الإعدادات").setMessage("الريبو: " + clean(repo))
+                      .setPositiveButton("احذف التوكن", (x, w) -> {
+                          p.edit().remove("t").apply();
+                          token.setText("");
+                          show();
+                      })
+                      .setNegativeButton("رجوع", null).show());
+                  status = new TextView(this);
+                  root.addView(setup);
+                  root.addView(form);
+                  root.addView(status);
+                  ScrollView s = new ScrollView(this);
+                  s.addView(root);
+                  setContentView(s);
+                  show();
+              }
+              LinearLayout column() {
+                  LinearLayout l = new LinearLayout(this);
+                  l.setOrientation(LinearLayout.VERTICAL);
+                  return l;
+              }
+              void show() {
+                  boolean saved = !getPreferences(0).getString("t", "").isEmpty();
+                  setup.setVisibility(saved ? View.GONE : View.VISIBLE);
+                  form.setVisibility(saved ? View.VISIBLE : View.GONE);
+              }
+              EditText field(String hint) {
+                  EditText e = new EditText(this);
+                  e.setHint(hint);
+                  box.addView(e);
+                  return e;
+              }
+              Button button(String text, View.OnClickListener l) {
+                  Button x = new Button(this);
+                  x.setText(text);
+                  x.setOnClickListener(l);
+                  box.addView(x);
+                  return x;
+              }
+              void pick(int code, String type) {
+                  startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType(type), code);
+              }
+              protected void onActivityResult(int code, int res, Intent d) {
+                  if (res != RESULT_OK || d == null) return;
+                  if (code == 1) file = d.getData(); else image = d.getData();
+                  status.setText("تم اختيار: " + info(d.getData())[0]);
+              }
+              String[] info(Uri u) {
+                  try (Cursor c = getContentResolver().query(u, null, null, null, null)) {
+                      c.moveToFirst();
+                      return new String[]{c.getString(c.getColumnIndexOrThrow(OpenableColumns.DISPLAY_NAME)),
+                                          c.getString(c.getColumnIndexOrThrow(OpenableColumns.SIZE))};
+                  }
+              }
+              static String clean(EditText e) { return e.getText().toString().replaceAll("[\\t\\r\\n]", " ").trim(); }
+              void say(String m) { runOnUiThread(() -> status.setText(m)); }
+
+              void start() {
+                  String r = clean(repo), t = clean(token), n = clean(name), d = clean(desc), k = clean(dlc);
+                  boolean isMod = mod.isChecked();
+                  if (r.isEmpty() || t.isEmpty() || n.isEmpty() || file == null) { say("عبّي المستودع والمفتاح والاسم واختار الملف"); return; }
+                  String fn = info(file)[0];
+                  String target = isMod ? clean(path) : "/data/Oxagon/scripts/" + fn;
+                  if (!target.startsWith("/data/") || target.contains("..") || (isMod && k.isEmpty())) { say("المود بدو مسار يبدأ بـ /data/ واسم dlcpack"); return; }
+                  send.setEnabled(false);
+                  say("جاري الرفع...");
+                  Uri f = file, img = image;
+                  new Thread(() -> {
+                      try {
+                          String api = "https://api.github.com/repos/" + r;
+                          JSONObject rel = call("GET", api + "/releases/tags/store", t, null);
+                          if (rel == null) rel = call("POST", api + "/releases", t, new JSONObject().put("tag_name", "store"));
+                          String up = "https://uploads.github.com/repos/" + r + "/releases/" + rel.getLong("id") + "/assets?name=";
+                          String fileUrl = upload(up, t, f);
+                          String imgUrl = img == null ? "-" : upload(up, t, img);
+                          String cat = api + "/contents/catalog.tsv";
+                          JSONObject old = call("GET", cat, t, null);
+                          String text = old == null ? "" : new String(Base64.decode(old.getString("content"), 0), "UTF-8");
+                          text += String.join("\t", isMod ? "mod" : "script", n, d.isEmpty() ? "-" : d, target, isMod ? k : "-", fileUrl, imgUrl) + "\n";
+                          JSONObject put = new JSONObject().put("message", "add item").put("content", Base64.encodeToString(text.getBytes("UTF-8"), Base64.NO_WRAP));
+                          if (old != null) put.put("sha", old.getString("sha"));
+                          call("PUT", cat, t, put);
+                          say("تم الرفع ✅");
+                      } catch (Exception e) { say("فشل: " + e.getMessage()); }
+                      runOnUiThread(() -> send.setEnabled(true));
+                  }).start();
+              }
+              HttpURLConnection open(String method, String url, String t) throws Exception {
+                  HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                  c.setRequestMethod(method);
+                  c.setRequestProperty("Authorization", "Bearer " + t);
+                  c.setRequestProperty("Accept", "application/vnd.github+json");
+                  return c;
+              }
+              JSONObject read(HttpURLConnection c) throws Exception {
+                  int code = c.getResponseCode();
+                  if (code >= 300) throw new IOException("GitHub " + code);
+                  ByteArrayOutputStream o = new ByteArrayOutputStream();
+                  try (InputStream in = c.getInputStream()) { copy(in, o); }
+                  return new JSONObject(o.toString("UTF-8"));
+              }
+              JSONObject call(String method, String url, String t, JSONObject body) throws Exception {
+                  HttpURLConnection c = open(method, url, t);
+                  if (body != null) {
+                      c.setDoOutput(true);
+                      try (OutputStream o = c.getOutputStream()) { o.write(body.toString().getBytes("UTF-8")); }
+                  }
+                  if (method.equals("GET") && c.getResponseCode() == 404) return null;
+                  return read(c);
+              }
+              String upload(String base, String t, Uri u) throws Exception {
+                  String[] i = info(u);
+                  String asset = System.currentTimeMillis() + "_" + i[0].replaceAll("[^A-Za-z0-9._-]", "_");
+                  HttpURLConnection c = open("POST", base + asset, t);
+                  c.setRequestProperty("Content-Type", "application/octet-stream");
+                  c.setDoOutput(true);
+                  c.setFixedLengthStreamingMode(Long.parseLong(i[1]));
+                  try (InputStream in = getContentResolver().openInputStream(u); OutputStream o = c.getOutputStream()) { copy(in, o); }
+                  return read(c).getString("browser_download_url");
+              }
+              static void copy(InputStream in, OutputStream o) throws IOException {
+                  byte[] b = new byte[65536];
+                  for (int n; (n = in.read(b)) > 0; ) o.write(b, 0, n);
+              }
+          }
+          EOF
+      - run: cd app && gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zokiiHub-apk
+          path: app/app/build/outputs/apk/debug/*.apk
+
+  pkg:
+    runs-on: ubuntu-22.04
+    env:
+      CID: IV0000-BREW00001_00-ZOKIIHUB00000000
+      DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: 1
+      DOTNET_ROLL_FORWARD: Major
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y clang lld fonts-dejavu-core
+          mkdir dl tc assets
+          gh release download v0.5.4 -R OpenOrbis/OpenOrbis-PS4-Toolchain -D dl
+          for f in dl/*.tar.gz; do [ -f "$f" ] && tar xzf "$f" -C tc; done
+          for f in dl/*.zip; do [ -f "$f" ] && unzip -qo "$f" -d tc; done
+          T=$(dirname "$(find "$PWD/tc" -name link.x | head -1)")
+          chmod +x $T/bin/linux/*
+          echo "T=$T" >> $GITHUB_ENV
+          echo "OO_PS4_TOOLCHAIN=$T" >> $GITHUB_ENV
+          git clone --depth 1 https://github.com/bucanero/ps4-libjbc jbc
+          sed -i -E 's@^[[:space:]]*typedef[^;]*[[:space:]]pid_t[[:space:]]*;@#include <sys/types.h>@' jbc/defs.h
+          for h in stb_image.h stb_truetype.h; do curl -fsSLO https://raw.githubusercontent.com/nothings/stb/master/$h; done
+          cp /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf assets/font.ttf
+      - name: Source
+        run: |
+          cat > main.c <<'EOF'
+          #include <stdio.h>
+          #include <stdlib.h>
+          #include <string.h>
+          #include <stdint.h>
+          #include <unistd.h>
+          #include <sys/stat.h>
+          #define STB_IMAGE_IMPLEMENTATION
+          #define STBI_NO_STDIO
+          #define STBI_NO_THREAD_LOCALS
+          #include "stb_image.h"
+          #define STB_TRUETYPE_IMPLEMENTATION
+          #include "stb_truetype.h"
+          /* libjbc is used through opaque buffers, so its headers never clash with ours */
+          int jbc_get_cred(void*), jbc_jailbreak_cred(void*), jbc_set_cred(const void*);
+
+          int sceUserServiceInitialize(void*), sceUserServiceGetInitialUser(int*);
+          int scePadInit(void), scePadOpen(int,int,int,void*), scePadReadState(int,void*);
+          int sceVideoOutOpen(int,int,int,const void*), sceVideoOutRegisterBuffers(int,int,void**,int,const void*);
+          void sceVideoOutSetBufferAttribute(void*,uint32_t,uint32_t,uint32_t,uint32_t,uint32_t,uint32_t);
+          int sceVideoOutSubmitFlip(int,int,unsigned,int64_t), sceKernelUsleep(unsigned);
+          size_t sceKernelGetDirectMemorySize(void);
+          int sceKernelAllocateDirectMemory(off_t,off_t,size_t,size_t,int,off_t*);
+          int sceKernelMapDirectMemory(void**,size_t,int,int,off_t,size_t);
+          int sceSysmoduleLoadModuleInternal(uint32_t);
+          int sceNetInit(void), sceNetPoolCreate(const char*,int,int), sceSslInit(size_t), sceHttpInit(int,int,size_t);
+          int sceHttpCreateTemplate(int,const char*,int,int), sceHttpsDisableOption(int,uint32_t), sceHttpSetAutoRedirect(int,int);
+          int sceHttpCreateConnectionWithURL(int,const char*,int), sceHttpCreateRequestWithURL(int,int,const char*,uint64_t);
+          int sceHttpSendRequest(int,const void*,size_t), sceHttpGetStatusCode(int,int*), sceHttpReadData(int,void*,unsigned);
+          int sceHttpDeleteRequest(int), sceHttpDeleteConnection(int);
+
+          #define W 1920
+          #define H 1080
+          #define DLC "/data/Oxagon/dlclist.xml"
+          static uint32_t fb[W*H], *screen[2];
+          static int video, flipn, tmpl;
+          static stbtt_fontinfo font;
+          static struct Item { char *f[7]; } items[256];
+          static int count;
+          static char status[200] = "X: Download   L1/R1: Section   OPTIONS: Refresh";
+
+          static void rect(int x, int y, int w, int h, uint32_t c) {
+              for (int j = y; j < y+h && j < H; j++) for (int i = x; i < x+w && i < W; i++) fb[j*W+i] = c;
+          }
+          static void text(int x, int y, int size, int maxw, const char *s) {
+              float sc = stbtt_ScaleForPixelHeight(&font, size);
+              int cx = x;
+              while (*s) {
+                  const unsigned char *u = (const unsigned char*)s;
+                  int c = *u, n = c >= 0xE0 ? 3 : c >= 0xC0 ? 2 : 1;
+                  if (n > 1) c &= n == 3 ? 15 : 31;
+                  for (int k = 1; k < n && u[k]; k++) c = (c << 6) | (u[k] & 63);
+                  for (int k = 0; k < n && *s; k++) s++;
+                  int adv, lsb, gw, gh, ox, oy;
+                  stbtt_GetCodepointHMetrics(&font, c, &adv, &lsb);
+                  if (cx + adv*sc > x + maxw) { cx = x; y += size + 6; if (y > H-120) return; }
+                  unsigned char *g = stbtt_GetCodepointBitmap(&font, 0, sc, c, &gw, &gh, &ox, &oy);
+                  for (int j = 0; j < gh; j++) for (int i = 0; i < gw; i++) {
+                      int px = cx+ox+i, py = y+oy+j, a = g[j*gw+i];
+                      if (a > 60 && px >= 0 && px < W && py >= 0 && py < H) fb[py*W+px] = 0xFF000000 | a * 0x010101;
+                  }
+                  stbtt_FreeBitmap(g, 0);
+                  cx += adv*sc;
+              }
+          }
+          static void flip(void) {
+              flipn ^= 1;
+              memcpy(screen[flipn], fb, sizeof fb);
+              sceVideoOutSubmitFlip(video, flipn, 1, 0);
+          }
+          /* downloads url to a file (path) or to memory (mem) */
+          static int get(const char *url, const char *path, unsigned char **mem, int *len) {
+              static unsigned char buf[65536];
+              int conn = sceHttpCreateConnectionWithURL(tmpl, url, 1);
+              if (conn < 0) return 0;
+              int req = sceHttpCreateRequestWithURL(conn, 0, url, 0), code = 0, n = -1, total = 0;
+              FILE *f = path ? fopen(path, "wb") : 0;
+              if (req >= 0 && (!path || f) && sceHttpSendRequest(req, 0, 0) >= 0 && sceHttpGetStatusCode(req, &code) >= 0 && code == 200) {
+                  while ((n = sceHttpReadData(req, buf, sizeof buf)) > 0) {
+                      if (f) { if (fwrite(buf, 1, n, f) != (size_t)n) { n = -1; break; } }
+                      else {
+                          unsigned char *m = realloc(*mem, total+n+1);
+                          if (!m) { n = -1; break; }
+                          *mem = m; memcpy(m+total, buf, n); m[total+n] = 0;
+                      }
+                      total += n;
+                  }
+              }
+              if (f && fclose(f)) n = -1;
+              if (req >= 0) sceHttpDeleteRequest(req);
+              sceHttpDeleteConnection(conn);
+              if (len) *len = total;
+              return n == 0 && total > 0;
+          }
+          static void load(void) {
+              static unsigned char *cat;
+              free(cat); cat = 0; count = 0;
+              if (!get("https://raw.githubusercontent.com/" REPO "/HEAD/catalog.tsv", 0, &cat, 0)) { strcpy(status, "Cannot load catalog. OPTIONS: retry"); return; }
+              char *save, *line = strtok_r((char*)cat, "\n", &save);
+              for (; line && count < 256; line = strtok_r(0, "\n", &save)) {
+                  int k = 0;
+                  for (char *p = line; p && k < 7; k++) { items[count].f[k] = p; p = strchr(p, '\t'); if (p) *p++ = 0; }
+                  if (k == 7) count++;
+              }
+              snprintf(status, sizeof status, "%d items.  X: Download   L1/R1: Section   OPTIONS: Refresh", count);
+          }
+          static void mkparents(const char *p) {
+              char b[1024]; snprintf(b, sizeof b, "%s", p);
+              for (char *s = b+1; *s; s++) if (*s == '/') { *s = 0; mkdir(b, 0777); *s = '/'; }
+          }
+          static int dlclist(const char *name) {
+              static char b[262144], line[300];
+              FILE *f = fopen(DLC, "rb");
+              if (!f) return 0;
+              int len = fread(b, 1, sizeof b - 1, f), big = !feof(f); fclose(f); b[len] = 0;
+              snprintf(line, sizeof line, "dlcpacks:/%s/<", name);
+              if (strstr(b, line)) return 1;
+              char *end = strstr(b, "</Paths>");
+              if (!end || big || !(f = fopen(DLC ".bak", "wb"))) return 0;
+              fwrite(b, 1, len, f); fclose(f);
+              if (!(f = fopen(DLC, "wb"))) return 0;
+              fwrite(b, 1, end-b, f);
+              fprintf(f, "  <Item>dlcpacks:/%s/</Item>\n  ", name);
+              fwrite(end, 1, len-(end-b), f);
+              return !fclose(f);
+          }
+          static void install(struct Item *it) {
+              const char *path = it->f[3];
+              if (strncmp(path, "/data/", 6) || strstr(path, "..")) { strcpy(status, "Bad path"); return; }
+              char tmp[1100]; snprintf(tmp, sizeof tmp, "%s.tmp", path);
+              mkparents(path);
+              if (!get(it->f[5], tmp, 0, 0) || rename(tmp, path)) { unlink(tmp); strcpy(status, "Download failed"); return; }
+              if (!strcmp(it->f[0], "mod") && !dlclist(it->f[4])) { strcpy(status, "Saved, but dlclist.xml was not updated"); return; }
+              snprintf(status, sizeof status, "Installed: %s", path);
+          }
+          static void draw(int tab, int sel, unsigned char *img, int iw, int ih) {
+              const char *type = tab ? "mod" : "script";
+              rect(0, 0, W, H, 0xFF000000);
+              text(80, 100, 72, 600, "zokiiHub");
+              rect(tab ? 1100 : 700, 125, 300, 6, 0xFFFFFFFF);
+              text(700, 100, 48, 300, "Scripts"); text(1100, 100, 48, 300, "Mods");
+              for (int i = 0, row = 0; i < count; i++) {
+                  if (strcmp(items[i].f[0], type)) continue;
+                  int r = row++ - (sel > 11 ? sel - 11 : 0);
+                  if (r < 0 || r > 11) continue;
+                  if (row-1 == sel) rect(60, 180 + r*66, 800, 60, 0xFF444444);
+                  char name[48]; snprintf(name, sizeof name, "%s", items[i].f[1]);
+                  text(80, 225 + r*66, 40, 780, name);
+                  if (row-1 == sel) { text(960, 760, 34, 880, items[i].f[2]); }
+              }
+              if (img) {
+                  int dw = 880, dh = ih * 880 / iw;
+                  if (dh > 520) { dh = 520; dw = iw * 520 / ih; }
+                  for (int y = 0; y < dh; y++) for (int x = 0; x < dw; x++) {
+                      unsigned char *p = img + ((y*ih/dh)*iw + x*iw/dw)*4;
+                      fb[(180+y)*W + 960+x] = 0xFF000000u | p[0]<<16 | p[1]<<8 | p[2];
+                  }
+              }
+              text(80, 1040, 34, 1760, status);
+              flip();
+          }
+          int main(void) {
+              static unsigned char ttf[2000000];
+              FILE *f = fopen("/app0/assets/font.ttf", "rb");
+              if (!f || !fread(ttf, 1, sizeof ttf, f)) return 1;
+              fclose(f);
+              stbtt_InitFont(&font, ttf, 0);
+              static uint64_t cred[64]; if (!jbc_get_cred(cred) && !jbc_jailbreak_cred(cred)) jbc_set_cred(cred);
+
+              int user = 0;
+              sceUserServiceInitialize(0); sceUserServiceGetInitialUser(&user);
+              scePadInit(); int pad = scePadOpen(user, 0, 0, 0);
+              video = sceVideoOutOpen(0xFF, 0, 0, 0);
+              size_t one = 0x800000, size = one*2; off_t phys; void *mem = 0;
+              sceKernelAllocateDirectMemory(0, sceKernelGetDirectMemorySize(), size, 0x200000, 3, &phys);
+              sceKernelMapDirectMemory(&mem, size, 0x33, 0, phys, 0x200000);
+              screen[0] = mem; screen[1] = (uint32_t*)((char*)mem + one);
+              uint64_t attr[8] = {0};
+              sceVideoOutSetBufferAttribute(attr, 0x80000000, 1, 0, W, H, W);
+              sceVideoOutRegisterBuffers(video, 0, (void**)screen, 2, attr);
+
+              sceSysmoduleLoadModuleInternal(0x8000001C);
+              sceSysmoduleLoadModuleInternal(0x8000000B);
+              sceSysmoduleLoadModuleInternal(0x8000000A);
+              sceNetInit();
+              int net = sceNetPoolCreate("z", 65536, 0), ssl = sceSslInit(524288);
+              int http = sceHttpInit(net, ssl, 524288);
+              tmpl = sceHttpCreateTemplate(http, "zokiiHub", 2, 1);
+              sceHttpsDisableOption(tmpl, 1);
+              sceHttpSetAutoRedirect(tmpl, 1);
+              load();
+
+              int tab = 0, sel = 0, dirty = 1, iw = 0, ih = 0;
+              unsigned char *img = 0;
+              uint32_t state[64], old = 0;
+              for (;;) {
+                  int n = 0; struct Item *cur = 0;
+                  for (int i = 0; i < count; i++)
+                      if (!strcmp(items[i].f[0], tab ? "mod" : "script") && n++ == sel) cur = &items[i];
+                  if (dirty) {
+                      stbi_image_free(img); img = 0;
+                      draw(tab, sel, 0, 0, 0);
+                      unsigned char *raw = 0; int len = 0, ch;
+                      if (cur && strlen(cur->f[6]) > 1 && get(cur->f[6], 0, &raw, &len)) img = stbi_load_from_memory(raw, len, &iw, &ih, &ch, 4);
+                      free(raw);
+                      draw(tab, sel, img, iw, ih);
+                      dirty = 0;
+                  }
+                  memset(state, 0, sizeof state);
+                  scePadReadState(pad, state);
+                  uint32_t p = state[0] & ~old; old = state[0];
+                  if (p & 0x10 && sel > 0) { sel--; dirty = 1; }
+                  if (p & 0x40 && sel < n-1) { sel++; dirty = 1; }
+                  if (p & 0xC00) { tab ^= 1; sel = 0; dirty = 1; }
+                  if (p & 0x8) { load(); sel = 0; dirty = 1; }
+                  if (p & 0x4000 && cur) {
+                      strcpy(status, "Downloading..."); draw(tab, sel, img, iw, ih);
+                      install(cur); draw(tab, sel, img, iw, ih);
+                  }
+                  sceKernelUsleep(16000);
+              }
+          }
+          EOF
+      - name: Build PKG
+        run: |
+          CF="--target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -isysroot $T -isystem $T/include -I. -Ijbc"
+          clang $CF -DREPO="\"$GITHUB_REPOSITORY\"" -c main.c -o main.o
+          mkdir obj; shopt -s nullglob
+          for f in jbc/*.c jbc/*.s jbc/*.S; do clang $CF -c "$f" -o "obj/$(basename "$f").o"; done
+          ld.lld -m elf_x86_64 -pie --script $T/link.x --eh-frame-hdr -L$T/lib main.o $T/lib/crt1.o --start-lib obj/*.o --end-lib -lc -lkernel -lSceUserService -lSceVideoOut -lScePad -lSceSysmodule -lSceNet -lSceSsl -lSceHttp -o app.elf
+          $T/bin/linux/create-fself -in=app.elf -out=app.oelf --eboot eboot.bin --paid 0x3800000000000011
+          mkdir -p sce_sys/about sce_module
+          for x in right.sprx:sce_sys/about libc.prx:sce_module libSceFios2.prx:sce_module; do
+            src=$(find $T/samples -name "${x%:*}" | head -1); cp "$src" "${x#*:}/"
+          done
+          cp icon0.png sce_sys/icon0.png
+          P=$T/bin/linux/PkgTool.Core
+          $P sfo_new sce_sys/param.sfo
+          sfo() { $P sfo_setentry sce_sys/param.sfo "$1" --type "$2" --maxsize "$3" --value "$4"; }
+          sfo APP_TYPE Integer 4 1
+          sfo APP_VER Utf8 8 01.00
+          sfo ATTRIBUTE Integer 4 0
+          sfo CATEGORY Utf8 4 gd
+          sfo CONTENT_ID Utf8 48 $CID
+          sfo DOWNLOAD_DATA_SIZE Integer 4 0
+          sfo SYSTEM_VER Integer 4 0
+          sfo TITLE Utf8 128 zokiiHub
+          sfo TITLE_ID Utf8 12 BREW00001
+          sfo VERSION Utf8 8 01.00
+          $T/bin/linux/create-gp4 -out pkg.gp4 --content-id=$CID --files "eboot.bin sce_sys/about/right.sprx sce_sys/param.sfo sce_sys/icon0.png assets/font.ttf $(ls sce_module/*.prx | tr '\n' ' ')"
+          $P pkg_build pkg.gp4 .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zokiiHub-pkg
+          path: "*.pkg"
